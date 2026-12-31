@@ -1,7 +1,7 @@
 'use strict';
 
 /* ============================================================
-   Polteen Monsters — game data (monsters / skills / stages)
+   PC Masters — game data (monsters / skills / stages)
    Add a monster: add an entry to MONSTERS + drop its image in img/
    ============================================================ */
 

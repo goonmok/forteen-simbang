@@ -1,6 +1,6 @@
-/* Polteen Monsters — service worker
+/* PC Masters — service worker
    Relative paths only, so it also works under a GitHub Pages sub-path. */
-var CACHE_NAME = 'polteen-mons-v1';
+var CACHE_NAME = 'pc-masters-v1';
 
 var ASSETS = [
   './',
@@ -37,7 +37,7 @@ self.addEventListener('activate', function (event) {
     caches.keys()
       .then(function (keys) {
         return Promise.all(keys.map(function (key) {
-          if (key !== CACHE_NAME) return caches.delete(key);
+          if (key !== CACHE_NAME && (key.indexOf('pc-masters-') === 0 || key.indexOf('polteen-mons-') === 0)) return caches.delete(key);
           return Promise.resolve();
         }));
       })

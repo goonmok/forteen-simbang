@@ -1,7 +1,7 @@
 'use strict';
 
 /* ============================================================
-   Polteen Monsters — single player prototype
+   PC Masters — single player prototype
    localStorage save only (no server, no sync)
    ============================================================ */
 
@@ -236,7 +236,7 @@ function renderShell() {
   }
   tb.hidden = false; tabbar.hidden = false;
   tb.innerHTML =
-    '<div class="brand" data-action="tab" data-tab="home"><span class="brand-dot"></span><span class="brand-name">폴틴 몬스터</span></div>' +
+    '<div class="brand" data-action="tab" data-tab="home"><span class="brand-dot"></span><span class="brand-name">PC 마스터즈</span></div>' +
     '<div class="wallet">' +
       '<span class="chip chip-gold" title="골드"><b>G</b>' + fmt(S.gold) + '</span>' +
       '<span class="chip chip-stone" title="' + STONE_NAME + '"><b>◆</b>' + fmt(S.stones) + '</span>' +
@@ -288,7 +288,7 @@ function viewOnboarding() {
   return '<section class="onboarding" id="onboarding">' +
     '<div class="onboard-hero">' +
       '<div class="logo-mark">◆</div>' +
-      '<h1>폴틴 몬스터</h1>' +
+      '<h1>PC 마스터즈</h1>' +
       '<p>몬스터를 모으고 키워 <b>3대3 턴제 배틀</b>을 즐겨요.<br>함께 시작할 첫 파트너를 골라 주세요.</p>' +
     '</div>' +
     '<div class="starter-list">' + cards + '</div>' +
@@ -324,7 +324,7 @@ function viewHome() {
   const done = clearedCount();
   return '<section class="page home" id="home-view">' +
     '<div class="hero">' +
-      '<div class="hero-kicker">폴틴 몬스터</div>' +
+      '<div class="hero-kicker">PC 마스터즈</div>' +
       '<h1 class="hero-title">오늘은 누구와 싸울까?</h1>' +
       '<p class="hero-sub">보유 몬스터 ' + S.collection.length + '마리 · 클리어 ' + done + ' / ' + total + '</p>' +
     '</div>' +
