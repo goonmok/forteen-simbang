@@ -1,6 +1,6 @@
 /* PC Masters — service worker
    Relative paths only, so it also works under a GitHub Pages sub-path. */
-var CACHE_NAME = 'pc-masters-v3';
+var CACHE_NAME = 'pc-masters-v4';
 
 var ASSETS = [
   './',
@@ -74,6 +74,29 @@ self.addEventListener('fetch', function (event) {
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
 
+  var isCode = req.mode === 'navigate' ||
+    /\.(html|js|css|webmanifest)$/i.test(url.pathname) ||
+    /\/$/.test(url.pathname);
+
+  if (isCode) {
+    /* Network-first for app shell so updates show immediately on refresh. */
+    event.respondWith(
+      fetch(req, { cache: 'no-cache' }).then(function (res) {
+        if (res && res.ok && res.type === 'basic') {
+          var copy = res.clone();
+          caches.open(CACHE_NAME).then(function (cache) { cache.put(req, copy); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match(req, { ignoreSearch: true }).then(function (cached) {
+          if (cached) return cached;
+          if (req.mode === 'navigate') return caches.match('./index.html');
+        });
+      })
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then(function (cached) {
       var network = fetch(req).then(function (res) {
@@ -84,14 +107,7 @@ self.addEventListener('fetch', function (event) {
         return res;
       }).catch(function () { return cached; });
 
-      if (cached) return cached;
-
-      if (req.mode === 'navigate') {
-        return caches.match('./index.html').then(function (fallback) {
-          return fallback || network;
-        });
-      }
-      return network;
+      return cached || network;
     })
   );
 });
