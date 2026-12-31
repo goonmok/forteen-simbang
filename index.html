@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>폴틴(For teen) - 중등부 심방노트</title>
+  <meta name="description" content="폴틴(For teen) — 염광교회 중등부 심방노트. 학생 정보, 학원 시간표, 시험일정, 심방 일정과 기록, 1년 사역 캘린더를 한 곳에.">
+  <meta name="theme-color" content="#F7F6FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101016" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- iOS 홈 화면 앱(PWA) -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="폴틴">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <main id="view" class="view" tabindex="-1">
+      <div class="boot-loading">
+        <img src="./icons/icon-192.png" alt="" width="72" height="72">
+        <p>폴틴을 불러오는 중…</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- 하단 탭 바 (5개) -->
+  <nav id="tabbar" class="tabbar" aria-label="주요 메뉴">
+    <button class="tab-btn is-active" type="button" data-tab="home" aria-label="홈">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.8l8.5 6.8V20a1 1 0 0 1-1 1h-4.7v-5.6H9.2V21H4.5a1 1 0 0 1-1-1z"/></svg>
+      <span>홈</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="calendar" aria-label="캘린더">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.8a1 1 0 0 1 1 1V5h8V3.8a1 1 0 1 1 2 0V5h.8A2.7 2.7 0 0 1 21.5 7.7v11A2.7 2.7 0 0 1 18.8 21.4H5.2a2.7 2.7 0 0 1-2.7-2.7v-11A2.7 2.7 0 0 1 5.2 5H6V3.8a1 1 0 0 1 1-1ZM4.5 9.5v9.2c0 .4.3.7.7.7h13.6c.4 0 .7-.3.7-.7V9.5Zm4.4 3.1a1 1 0 0 1 1 1v2.6a1 1 0 1 1-2 0v-2.6a1 1 0 0 1 1-1Zm4.6 0a1 1 0 0 1 1 1v2.6a1 1 0 1 1-2 0v-2.6a1 1 0 0 1 1-1Z"/></svg>
+      <span>캘린더</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="students" aria-label="학생">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.2a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2Zm0 1.8c-3.3 0-6 1.9-6 4.3V20h12v-2.7c0-2.4-2.7-4.3-6-4.3Zm8.2-2.6a2.9 2.9 0 1 0 0-5.8 2.9 2.9 0 0 0 0 5.8Zm.4 2.1c-.7 0-1.4.1-2 .4 1 .9 1.6 2.1 1.6 3.4V20H21v-2.2c0-2-1.4-3.7-3.4-4.3Z"/></svg>
+      <span>학생</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="visits" aria-label="심방">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.8a1 1 0 0 1 1 1V5h8V3.8a1 1 0 1 1 2 0V5h.8A2.7 2.7 0 0 1 21.5 7.7v11A2.7 2.7 0 0 1 18.8 21.4H5.2a2.7 2.7 0 0 1-2.7-2.7v-11A2.7 2.7 0 0 1 5.2 5H6V3.8a1 1 0 0 1 1-1ZM4.5 9.5v9.2c0 .4.3.7.7.7h13.6c.4 0 .7-.3.7-.7V9.5Zm11.9 2.9a.9.9 0 0 1 0 1.2l-3.5 3.5a.9.9 0 0 1-1.3 0l-1.7-1.7a.9.9 0 1 1 1.3-1.3l1.1 1.1 2.9-2.9a.9.9 0 0 1 1.2.1Z"/></svg>
+      <span>심방</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="settings" aria-label="설정">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Zm0 1.9a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4Zm-1.5-7.2h3l.4 2.2c.5.2 1 .4 1.4.7l2.1-.8 1.5 2.6-1.7 1.5c.1.5.1 1 0 1.5l1.7 1.5-1.5 2.6-2.1-.8c-.4.3-.9.5-1.4.7l-.4 2.2h-3l-.4-2.2c-.5-.2-1-.4-1.4-.7l-2.1.8-1.5-2.6 1.7-1.5a5.4 5.4 0 0 1 0-1.5L4 10.2l1.5-2.6 2.1.8c.4-.3.9-.5 1.4-.7Z"/></svg>
+      <span>설정</span>
+    </button>
+  </nav>
+
+  <!-- 모달 · 토스트 · 숨김 파일 입력 -->
+  <div id="modal-root" class="modal-root" aria-live="polite"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <input type="file" id="backup-input" accept="application/json,.json" hidden>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
