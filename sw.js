@@ -1,7 +1,7 @@
 /* 폴틴(For teen) — Service Worker
    모든 정적 파일을 캐시해서 오프라인에서도 100% 열립니다.
    상대경로만 사용하므로 GitHub Pages 하위 경로(/repo-name/)에서도 동작합니다. */
-var CACHE_NAME = 'forteen-simbang-v2';
+var CACHE_NAME = 'forteen-simbang-v3';
 
 var ASSETS = [
   './',
