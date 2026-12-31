@@ -1,6 +1,6 @@
 /* PC Masters — service worker
    Relative paths only, so it also works under a GitHub Pages sub-path. */
-var CACHE_NAME = 'pc-masters-v2';
+var CACHE_NAME = 'pc-masters-v3';
 
 var ASSETS = [
   './',
@@ -13,22 +13,44 @@ var ASSETS = [
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon-180.png',
-  './img/dino.png',
-  './img/mech.png',
-  './img/angel.png',
-  './img/dino_A.png',
-  './img/dino_B.png',
-  './img/mech_A.png',
-  './img/mech_B.png',
-  './img/angel_A.png',
-  './img/angel_B.png'
+  './img/lion.webp',
+  './img/lion_A.webp',
+  './img/lion_A_ult.webp',
+  './img/lion_B.webp',
+  './img/lion_B_ult.webp',
+  './img/seal.webp',
+  './img/seal_A.webp',
+  './img/seal_A_ult.webp',
+  './img/seal_B.webp',
+  './img/seal_B_ult.webp',
+  './img/rhino.webp',
+  './img/rhino_A.webp',
+  './img/rhino_A_ult.webp',
+  './img/rhino_B.webp',
+  './img/rhino_B_ult.webp',
+  './img/dino.webp',
+  './img/dino_A.webp',
+  './img/dino_A_ult.webp',
+  './img/dino_B.webp',
+  './img/dino_B_ult.webp',
+  './img/mech.webp',
+  './img/mech_A.webp',
+  './img/mech_B.webp',
+  './img/angel.webp',
+  './img/angel_A.webp',
+  './img/angel_B.webp',
+  './img/dragon_light.webp',
+  './img/vampire_dark.webp'
 ];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(function (cache) { return cache.addAll(ASSETS); })
-      .then(function () { return self.skipWaiting(); })
+    caches.open(CACHE_NAME).then(function (cache) {
+      // cache each asset on its own so one missing optional file never fails the whole install
+      return Promise.all(ASSETS.map(function (url) {
+        return cache.add(url).catch(function () { /* optional asset missing — ignore */ });
+      }));
+    }).then(function () { return self.skipWaiting(); })
   );
 });
 
