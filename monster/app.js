@@ -707,13 +707,17 @@ const B = {
 function otherSide(side) { return side === 'player' ? 'enemy' : 'player'; }
 function aliveUnits(side) { return B.units.filter(function (u) { return u.side === side && u.hp > 0; }); }
 
-function makeUnit(inst, side, slot) {
+function makeUnit(inst, side, slot, scale) {
   const md = MONSTERS[inst.id];
   const st = statsAt(inst.id, inst.level);
+  const k = (side === 'enemy' && scale) ? scale : 1;
+  const hp = Math.max(1, Math.round(st.hp * k));
+  const atk = Math.max(1, Math.round(st.atk * k));
+  const def = Math.max(0, Math.round(st.def * k));
   return {
     key: side + slot, uid: inst.uid, side: side, slot: slot, id: inst.id,
     name: md.name, element: md.element, rarity: md.rarity, img: md.img, level: inst.level,
-    maxHp: st.hp, hp: st.hp, atk: st.atk, def: st.def, spd: st.spd,
+    maxHp: hp, hp: hp, atk: atk, def: def, spd: st.spd,
     gauge: 0, cds: {}, statuses: [], passiveMod: { atk: 0, def: 0 }, el: null
   };
 }
@@ -772,7 +776,7 @@ function startBattle(stageId) {
   B.units = [];
   party.forEach(function (inst, i) { B.units.push(makeUnit(inst, 'player', i)); });
   st.enemies.forEach(function (e, i) {
-    B.units.push(makeUnit({ uid: 'e' + i, id: e.id, level: e.lv }, 'enemy', i));
+    B.units.push(makeUnit({ uid: 'e' + i, id: e.id, level: e.lv }, 'enemy', i, e.scale || st.foeScale || 1));
     markSeen(e.id);
   });
   applyPassives();

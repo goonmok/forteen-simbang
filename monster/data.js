@@ -223,29 +223,29 @@ const CHAPTERS = [
     id: 'ch1', no: 1, name: '잎새 숲', element: 'earth',
     desc: '땅의 기운이 가득한 숲. 잎새수룡 무리가 인사한다.',
     stages: [
-      { id: 'ch1_1', name: '숲 입구',        enemies: [{ id: 'dino', lv: 1 }],                                    exp: 40,  gold: 35,  stones: 0, guaranteeFirstCapture: true },
-      { id: 'ch1_2', name: '이끼 오솔길',    enemies: [{ id: 'dino', lv: 2 }, { id: 'dino', lv: 2 }],              exp: 65,  gold: 50,  stones: 0 },
-      { id: 'ch1_3', name: '고목 언덕',      enemies: [{ id: 'dino', lv: 3 }, { id: 'dino', lv: 3 }, { id: 'dino', lv: 3 }], exp: 95, gold: 70, stones: 1 },
-      { id: 'ch1_4', name: '초목갑룡의 둥지', enemies: [{ id: 'dino', lv: 4 }, { id: 'dino_B', lv: 6 }, { id: 'dino', lv: 4 }], exp: 150, gold: 120, stones: 2, boss: true }
+      { id: 'ch1_1', name: '숲 입구',        enemies: [{ id: 'dino', lv: 1 }],                                    exp: 40,  gold: 35,  stones: 0, guaranteeFirstCapture: true , foeScale: 0.55 },
+      { id: 'ch1_2', name: '이끼 오솔길',    enemies: [{ id: 'dino', lv: 2 }, { id: 'dino', lv: 2 }],              exp: 65,  gold: 50,  stones: 0 , foeScale: 0.62 },
+      { id: 'ch1_3', name: '고목 언덕',      enemies: [{ id: 'dino', lv: 3 }, { id: 'dino', lv: 3 }, { id: 'dino', lv: 3 }], exp: 95, gold: 70, stones: 1 , foeScale: 0.68 },
+      { id: 'ch1_4', name: '초목갑룡의 둥지', enemies: [{ id: 'dino', lv: 4 }, { id: 'dino_B', lv: 6 }, { id: 'dino', lv: 4 }], exp: 150, gold: 120, stones: 2, boss: true , foeScale: 0.72 },
     ]
   },
   {
     id: 'ch2', no: 2, name: '톱니 호수', element: 'water',
     desc: '물속에 톱니가 잠든 호수. 톱니그라가 물길을 지킨다.',
     stages: [
-      { id: 'ch2_1', name: '잔잔한 물가',        enemies: [{ id: 'mech', lv: 4 }, { id: 'mech', lv: 4 }],                          exp: 90,  gold: 70,  stones: 0 },
-      { id: 'ch2_2', name: '톱니 수로',          enemies: [{ id: 'mech', lv: 5 }, { id: 'mech', lv: 5 }, { id: 'mech', lv: 5 }],        exp: 120, gold: 95,  stones: 0 },
-      { id: 'ch2_3', name: '수문 앞',            enemies: [{ id: 'mech', lv: 6 }, { id: 'dino_B', lv: 6 }, { id: 'mech', lv: 6 }],       exp: 150, gold: 120, stones: 1 },
-      { id: 'ch2_4', name: '철벽톱니의 수문',    enemies: [{ id: 'mech', lv: 7 }, { id: 'mech_B', lv: 8 }, { id: 'mech', lv: 7 }],        exp: 220, gold: 190, stones: 2, boss: true }
+      { id: 'ch2_1', name: '잔잔한 물가',        enemies: [{ id: 'mech', lv: 4 }, { id: 'mech', lv: 4 }],                          exp: 90,  gold: 70,  stones: 0 , foeScale: 0.8 },
+      { id: 'ch2_2', name: '톱니 수로',          enemies: [{ id: 'mech', lv: 5 }, { id: 'mech', lv: 5 }, { id: 'mech', lv: 5 }],        exp: 120, gold: 95,  stones: 0 , foeScale: 0.82 },
+      { id: 'ch2_3', name: '수문 앞',            enemies: [{ id: 'mech', lv: 6 }, { id: 'dino_B', lv: 6 }, { id: 'mech', lv: 6 }],       exp: 150, gold: 120, stones: 1 , foeScale: 0.85 },
+      { id: 'ch2_4', name: '철벽톱니의 수문',    enemies: [{ id: 'mech', lv: 7 }, { id: 'mech_B', lv: 8 }, { id: 'mech', lv: 7 }],        exp: 220, gold: 190, stones: 2, boss: true , foeScale: 0.88 },
     ]
   },
   {
     id: 'ch3', no: 3, name: '성광 성역', element: 'light',
     desc: '빛의 기운이 감도는 성역. 귀한 빛 속성 몬스터만 모습을 드러낸다.',
     stages: [
-      { id: 'ch3_1', name: '성광 회랑',          enemies: [{ id: 'angel', lv: 7 }, { id: 'angel', lv: 7 }],                              exp: 180, gold: 150, stones: 0 },
-      { id: 'ch3_2', name: '빛의 제단',          enemies: [{ id: 'angel', lv: 8 }, { id: 'mech_B', lv: 8 }, { id: 'angel', lv: 8 }],      exp: 230, gold: 190, stones: 1 },
-      { id: 'ch3_3', name: '섬광천사의 성문',    enemies: [{ id: 'angel_B', lv: 9 }, { id: 'angel_A', lv: 10 }, { id: 'angel', lv: 9 }], exp: 340, gold: 300, stones: 3, boss: true }
+      { id: 'ch3_1', name: '성광 회랑',          enemies: [{ id: 'angel', lv: 7 }, { id: 'angel', lv: 7 }],                              exp: 180, gold: 150, stones: 0 , foeScale: 0.85 },
+      { id: 'ch3_2', name: '빛의 제단',          enemies: [{ id: 'angel', lv: 8 }, { id: 'mech_B', lv: 8 }, { id: 'angel', lv: 8 }],      exp: 230, gold: 190, stones: 1 , foeScale: 0.88 },
+      { id: 'ch3_3', name: '섬광천사의 성문',    enemies: [{ id: 'angel_B', lv: 9 }, { id: 'angel_A', lv: 10 }, { id: 'angel', lv: 9 }], exp: 340, gold: 300, stones: 3, boss: true , foeScale: 0.9 },
     ]
   }
 ];

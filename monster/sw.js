@@ -1,6 +1,6 @@
 /* PC Masters — service worker
    Relative paths only, so it also works under a GitHub Pages sub-path. */
-var CACHE_NAME = 'pc-masters-v1';
+var CACHE_NAME = 'pc-masters-v2';
 
 var ASSETS = [
   './',
